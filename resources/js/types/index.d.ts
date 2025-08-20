@@ -41,3 +41,17 @@ export interface User {
     updated_at: string;
     [key: string]: unknown; // This allows for additional properties...
 }
+
+export type ComplaintStatus = "open" | "closed";
+
+export interface Complaint {
+    id: number;
+    user_id: number;
+    category: string;
+    description: string;
+    unit_location: string;
+    photo_url?: string | null; // optional / can be null
+    status: ComplaintStatus;
+    created_at: string; // ISO date string from API (e.g. "2025-08-20T10:15:30Z")
+    updated_at: string;
+}
